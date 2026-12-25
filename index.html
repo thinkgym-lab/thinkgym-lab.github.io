@@ -1,186 +1,130 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>ThinkGym</title>
-  <meta name="description" content="ThinkGym helps you build stronger thinking habits through short, guided challenges." />
-  <style>
-    :root {
-      --bg: #0b0f17;
-      --card: rgba(255, 255, 255, 0.06);
-      --text: #eaf0ff;
-      --muted: rgba(234, 240, 255, 0.72);
-      --border: rgba(255, 255, 255, 0.12);
-      --shadow: 0 16px 50px rgba(0, 0, 0, 0.35);
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
-      color: var(--text);
-      background: radial-gradient(900px 500px at 20% 10%, rgba(110, 168, 255, 0.20), transparent 55%),
-                  radial-gradient(700px 450px at 80% 30%, rgba(170, 110, 255, 0.16), transparent 55%),
-                  var(--bg);
-      min-height: 100vh;
-    }
-    a { color: inherit; text-decoration: none; }
-    header {
-      max-width: 980px;
-      margin: 0 auto;
-      padding: 24px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .brand {
-      display: inline-flex;
-      gap: 10px;
-      align-items: center;
-      font-weight: 700;
-      letter-spacing: 0.2px;
-    }
-    .dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 999px;
-      background: linear-gradient(135deg, rgba(110,168,255,1), rgba(170,110,255,1));
-      box-shadow: 0 0 0 6px rgba(110,168,255,0.12);
-    }
-    main {
-      max-width: 980px;
-      margin: 0 auto;
-      padding: 24px 20px 70px;
-    }
-    .hero {
-      margin-top: 22px;
-      padding: 34px 28px;
-      border: 1px solid var(--border);
-      background: linear-gradient(180deg, rgba(255,255,255,0.07), rgba(255,255,255,0.04));
-      border-radius: 18px;
-      box-shadow: var(--shadow);
-    }
-    h1 {
-      margin: 0 0 10px;
-      font-size: clamp(30px, 5vw, 46px);
-      line-height: 1.08;
-      letter-spacing: -0.5px;
-    }
-    p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 16px;
-      line-height: 1.6;
-      max-width: 60ch;
-    }
-    .cta-row {
-      margin-top: 18px;
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 11px 14px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: rgba(255,255,255,0.06);
-      color: var(--text);
-      font-weight: 600;
-      font-size: 14px;
-      cursor: pointer;
-      user-select: none;
-    }
-    .btn.primary {
-      border: none;
-      background: linear-gradient(135deg, rgba(110,168,255,1), rgba(170,110,255,1));
-      box-shadow: 0 12px 30px rgba(110,168,255,0.18);
-    }
-    .btn:focus { outline: 2px solid rgba(110,168,255,0.65); outline-offset: 2px; }
-
-    .grid {
-      margin-top: 18px;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-    }
-    .card {
-      padding: 16px 16px 14px;
-      border-radius: 16px;
-      border: 1px solid var(--border);
-      background: var(--card);
-    }
-    .card h3 {
-      margin: 0 0 6px;
-      font-size: 14px;
-      letter-spacing: 0.2px;
-    }
-    .card p {
-      font-size: 13px;
-      line-height: 1.55;
-      max-width: 100%;
-    }
-    footer {
-      max-width: 980px;
-      margin: 0 auto;
-      padding: 18px 20px 26px;
-      color: rgba(234, 240, 255, 0.55);
-      font-size: 12px;
-      text-align: center;
-    }
-    @media (max-width: 860px) {
-      .grid { grid-template-columns: 1fr; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ThinkGym: a gym for thinking</title>
+<meta name="description" content="ThinkGym gives you a hard decision and an AI trainer that won’t make it for you. Try a one-minute sample, then test the app.">
+<meta name="theme-color" content="#86602f">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ThinkGym">
+<meta property="og:title" content="ThinkGym: you go first">
+<meta property="og:description" content="A gym for thinking. A hard decision, and an AI trainer that won’t make it for you.">
+<meta property="og:image" content="https://thinkgym-lab.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="You go first. A barbell balanced on a wedge.">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face{font-family:Fraunces;src:url(fonts/fraunces.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Geist;src:url(fonts/geist.woff2) format("woff2");font-weight:100 900;font-display:swap}
+body{margin:0;background:#86602f}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+[hidden]{display:none!important}
+.if{display:contents}
+[tabindex="-1"]:focus{outline:0}
+.skip{position:absolute;left:12px;top:-60px;padding:12px 16px;border-radius:12px;background:#fffaf1;z-index:9}.skip:focus{top:12px}
+a{color:#6b4a1f}a:hover,button:hover{filter:brightness(1.07)}
+a:focus-visible,button:focus-visible{outline:3px solid #2a241b;outline-offset:3px}
+.light{--bg:#f7f2e8;--card:#fffaf1;--sunk:#efe7d6;--line:#e3d8c3;--edge:#857865;--ink:#2a241b;--ink2:#4d4436;--ink3:#6c6152;--acc:#86602f;--on:#fffaf1;--deep:#5e4220;--wall:#2a241b}
+.wrap{max-width:1160px;margin:0 auto;padding:0 clamp(20px,4.5vw,56px)}
+.rig{position:relative;width:100%;aspect-ratio:8/3}
+.beam{position:absolute;inset:0;transform-origin:50% 50%;transition:transform .7s cubic-bezier(.3,1.5,.5,1)}
+.rod{position:absolute;left:2%;right:2%;top:47.6%;height:4.8%;border-radius:9px}
+.pl{position:absolute;top:50%;width:4.4%;box-sizing:border-box;border-radius:clamp(4px,.7vw,9px);transform:translateY(-50%);box-shadow:inset -3px 0 0 #0003,inset 2px 0 0 #fff3}
+.new{animation:drop .5s cubic-bezier(.3,1.3,.6,1)}
+@keyframes drop{from{transform:translateY(-190%);opacity:0}}
+.post{position:absolute;left:43%;width:14%;top:50%;bottom:0;clip-path:polygon(44% 0,56% 0,100% 100%,0 100%)}
+.play{display:grid;align-content:start;min-height:150px;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr) minmax(0,1fr);grid-template-areas:"l m r";gap:20px 40px;align-items:start}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px clamp(28px,5vw,72px)}
+.rooms{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 32px}
+.disc{width:100%;max-width:230px;aspect-ratio:1;border-radius:50%;margin-bottom:26px;display:grid;place-items:center;box-shadow:inset 0 0 0 10px #0002,inset 0 0 0 12px #ffffff30,inset 0 0 0 46px #0000,inset 0 0 0 48px #0002}
+.disc div{width:17%;aspect-ratio:1;border-radius:50%;background:#2a241b;box-shadow:0 0 0 9px #ffffff38}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(36px,6vw,96px);align-items:center}
+.phone{width:312px;padding:10px;border-radius:46px;background:#17130e;box-sizing:content-box;flex:none}
+.phone>div{border-radius:44px}
+@media(max-width:820px){.play{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"m m" "l r";gap:20px 12px}.play{min-height:230px}.steps,.two{grid-template-columns:minmax(0,1fr)}.steps .rig{max-width:340px}.rooms{grid-template-columns:minmax(0,1fr);gap:32px}.rooms li{display:grid;grid-template-columns:92px minmax(0,1fr);gap:20px}.disc{margin:4px 0 0}.disc{box-shadow:inset 0 0 0 5px #0002,inset 0 0 0 6px #ffffff30}.disc div{box-shadow:0 0 0 4px #ffffff38}.navl{display:none!important}.second{display:none}.phones{justify-content:center}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.beam{transition:none}.new{animation:none}}
+</style>
 </head>
 <body>
-  <header>
-    <div class="brand" aria-label="ThinkGym">
-      <span class="dot" aria-hidden="true"></span>
-      <span>ThinkGym</span>
-    </div>
-    <a class="btn" href="#" aria-label="Learn more">Learn more</a>
-  </header>
+<a class="skip" href="#how">Skip the sample</a>
+<div style="background:#f7f2e8;color:#2a241b;font-family:'Geist',system-ui,sans-serif;font-size:17px;line-height:1.5;overflow-x:clip">
+<section id="top" style="background:#86602f;color:#fffaf1"><div class="wrap">
+<header style="display:flex;align-items:center;gap:32px;min-height:84px"><a href="#top" style="font-family:'Fraunces',Georgia,serif;letter-spacing:-0.02em;font-size:25px;font-weight:600;color:#fffaf1;text-decoration:none;margin-right:auto">ThinkGym</a><nav aria-label="Main" class="navl" style="display:flex;gap:30px"><a href="#how" style="color:#fffaf1;text-decoration:none;padding:10px 0">How it works</a><a href="#rooms" style="color:#fffaf1;text-decoration:none;padding:10px 0">The rooms</a><a href="#trainer" style="color:#fffaf1;text-decoration:none;padding:10px 0">The trainer</a></nav><a href="https://thinkgym-app.onrender.com" style="display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;box-sizing:border-box;border-radius:14px;border:0;font:650 17px 'Geist',system-ui,sans-serif;text-decoration:none;cursor:pointer;background:transparent;color:#fffaf1;box-shadow:inset 0 0 0 1.5px #e2c79f;min-height:46px;padding:0 20px;font-size:16px;white-space:nowrap">Test the app</a></header>
+<div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 48px;padding:clamp(20px,3vw,36px) 0 0"><h1 style="margin:0;font-family:'Fraunces',Georgia,serif;letter-spacing:-0.02em;font-weight:500;font-size:clamp(48px,min(9.4vw + 22px,17vw),118px);line-height:.92">You go first.</h1><p style="margin:0;flex:0 1 400px;font-size:19px;line-height:1.45">ThinkGym is a gym for thinking. It gives you a hard decision and an AI trainer that won’t make it for you. Try one now.</p></div>
+<div style="max-width:820px;margin:0 auto"><div aria-hidden="true" class="rig"><div class="post" style="background:#5e4220"></div><div class="beam" id="beam"><div class="rod" style="background:#e9d3ae"></div><div class="pl" style="left:22%;height:50%;background:#2a241b"></div><div class="pl" style="left:73.6%;height:50%;background:#2a241b"></div><div id="plates"></div></div></div></div>
+</div>
+<div style="background:#6f4e25"><div class="wrap play" style="padding-top:30px;padding-bottom:38px">
+<div style="grid-area:l;text-align:center"><div class="if" data-if="choose"><button type="button" data-do="pickL" style="display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;box-sizing:border-box;border-radius:14px;border:0;font:650 17px 'Geist',system-ui,sans-serif;text-decoration:none;cursor:pointer;background:#fffaf1;color:#33230f;box-shadow:0 3px 0 #5e4220;width:100%;min-height:64px;padding:10px 16px;line-height:1.25" data-t="nameL">Slow every road</button></div><div class="if" data-if="showing" hidden><p style="margin:0;font-weight:650;line-height:1.3" data-t="nameL">Slow every road</p><p style="margin:4px 0 0;font-size:15px;color:#f3e4cd" data-t="tagL"></p></div></div>
+<div class="mid" style="grid-area:m;text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px"><p style="margin:0;font-size:15px;color:#f3e4cd;text-wrap:balance" data-t="small">Brookfield has $2 million to cut its road deaths. Twelve people died last year.</p><p style="margin:0;font-family:'Fraunces',Georgia,serif;letter-spacing:-0.02em;font-size:clamp(23px,2.3vw,28px);line-height:1.25;text-wrap:balance" data-t="big" tabindex="-1">What should the town do?</p><div class="if" data-if="judge" hidden><div style="display:flex;gap:12px;margin-top:6px"><button type="button" data-do="accept" style="display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;box-sizing:border-box;border-radius:14px;border:0;font:650 17px 'Geist',system-ui,sans-serif;text-decoration:none;cursor:pointer;background:#fffaf1;color:#33230f;box-shadow:0 3px 0 #5e4220">Accept</button><button type="button" data-do="reject" style="display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;box-sizing:border-box;border-radius:14px;border:0;font:650 17px 'Geist',system-ui,sans-serif;text-decoration:none;cursor:pointer;background:#fffaf1;color:#33230f;box-shadow:0 3px 0 #5e4220">Reject</button></div></div><div class="if" data-if="done" hidden><p style="margin:0;max-width:52ch;color:#f8ecd9" data-t="after"></p><button type="button" data-do="again" style="display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;box-sizing:border-box;border-radius:14px;border:0;font:650 17px 'Geist',system-ui,sans-serif;text-decoration:none;cursor:pointer;background:transparent;color:#fffaf1;box-shadow:inset 0 0 0 1.5px #e2c79f">Play again</button><a href="https://thinkgym-app.onrender.com" style="color:#fffaf1;padding:8px 0">Test the app</a></div></div>
+<div style="grid-area:r;text-align:center"><div class="if" data-if="choose"><button type="button" data-do="pickR" style="display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;box-sizing:border-box;border-radius:14px;border:0;font:650 17px 'Geist',system-ui,sans-serif;text-decoration:none;cursor:pointer;background:#fffaf1;color:#33230f;box-shadow:0 3px 0 #5e4220;width:100%;min-height:64px;padding:10px 16px;line-height:1.25" data-t="nameR">Fix the five worst junctions</button></div><div class="if" data-if="showing" hidden><p style="margin:0;font-weight:650;line-height:1.3" data-t="nameR">Fix the five worst junctions</p><p style="margin:4px 0 0;font-size:15px;color:#f3e4cd" data-t="tagR"></p></div></div>
+</div><p style="margin:0;padding:0 20px 26px;text-align:center;font-size:15px;color:#f3e4cd">A one-minute sample. Nothing you tap is saved. Real quests also ask for your reasons.</p></div></section>
 
-  <main>
-    <section class="hero" aria-label="Hero">
-      <h1>Train your thinking like a skill.</h1>
-      <p>
-        ThinkGym is a simple place to practice clearer reasoning through short, guided challenges.
-        Work solo or with others, build streaks and achievements, and keep improving—one session at a time.
-      </p>
+<section id="how" style="padding:clamp(64px,8vw,112px) 0"><div class="wrap"><h2 style="margin:0 0 18px;font-family:'Fraunces',Georgia,serif;letter-spacing:-0.02em;font-weight:500;font-size:clamp(36px,4.6vw,56px);line-height:1.05;max-width:17em;text-wrap:balance">Delegate the work. Not the thinking.</h2><p style="margin:0 0 56px;max-width:60ch;font-size:19px;color:#4d4436">AI will do more and more of our work. Using it well still depends on being able to weigh what it tells you and make the call yourself. ThinkGym is where you practise that.</p><ol class="steps"><li><div aria-hidden="true" class="rig"><div class="post" style="background:#2a241b"></div><div class="beam" style="transform:rotate(-8deg)"><div class="rod" style="background:#86602f"></div><div class="pl" style="left:22%;height:52%;background:#2a241b"></div><div class="pl" style="left:74%;height:52%;background:#2a241b"></div><div class="pl" style="left:16.5%;height:66%;background:#86602f"></div></div></div><h3 style="margin:26px 0 8px;font-family:'Fraunces',Georgia,serif;letter-spacing:-0.02em;font-weight:500;font-size:27px;line-height:1.15">You take a position</h3><p style="margin:0;max-width:34ch;color:#4d4436">Pick a side, say why, and say how sure you are. The trainer stays silent until you do.</p></li><li><div aria-hidden="true" class="rig"><div class="post" style="background:#2a241b"></div><div class="beam" style="transform:rotate(5deg)"><div class="rod" style="background:#86602f"></div><div class="pl" style="left:22%;height:52%;background:#2a241b"></div><div class="pl" style="left:74%;height:52%;background:#2a241b"></div><div class="pl" style="left:16.5%;height:66%;background:#86602f"></div><div class="pl" style="left:79.5%;height:66%;background:#2f5068"></div><div class="pl" style="left:85%;height:66%;background:#2f5068"></div></div></div><h3 style="margin:26px 0 8px;font-family:'Fraunces',Georgia,serif;letter-spacing:-0.02em;font-weight:500;font-size:27px;line-height:1.15">The trainer tests it</h3><p style="margin:0;max-width:34ch;color:#4d4436">It asks questions and brings new claims. You accept what holds up and reject what doesn’t.</p></li><li><div aria-hidden="true" class="rig"><div class="post" style="background:#2a241b"></div><div class="beam" style="transform:rotate(-5deg)"><div class="rod" style="background:#86602f"></div><div class="pl" style="left:22%;height:52%;background:#2a241b"></div><div class="pl" style="left:74%;height:52%;background:#2a241b"></div><div class="pl" style="left:16.5%;height:66%;background:#86602f"></div><div class="pl" style="left:11%;height:66%;background:#86602f"></div><div class="pl" style="left:5.5%;height:66%;background:#86602f"></div><div class="pl" style="left:79.5%;height:66%;background:#2f5068"></div></div></div><h3 style="margin:26px 0 8px;font-family:'Fraunces',Georgia,serif;letter-spacing:-0.02em;font-weight:500;font-size:27px;line-height:1.15">You decide</h3><p style="margin:0;max-width:34ch;color:#4d4436">Keep your view or change it. Either can score well, as long as you tested it.</p></li></ol></div></section>
 
-      <div class="cta-row" role="group" aria-label="Calls to action">
-        <a class="btn primary" href="#" aria-label="Get started">Get started</a>
-        <a class="btn" href="#" aria-label="See how it works">See how it works</a>
-      </div>
+<section id="rooms" style="background:#2a241b;color:#fffaf1;padding:clamp(64px,8vw,112px) 0"><div class="wrap"><h2 style="margin:0 0 52px;font-family:'Fraunces',Georgia,serif;letter-spacing:-0.02em;font-weight:500;font-size:clamp(36px,4.6vw,56px);line-height:1.05">One gym, four rooms</h2><ul class="rooms"><li><div aria-hidden="true" class="disc" style="background:#86602f"><div></div></div><div><p style="margin:0 0 6px;font-size:15px;color:#d8cdb9">Opening soon</p><h3 style="margin:0 0 10px;font-family:'Fraunces',Georgia,serif;letter-spacing:-0.02em;font-weight:500;font-size:27px;line-height:1.12;color:#fffaf1">Daily Quest</h3><p style="margin:0;color:#e6dcc9">Three new situations a day, the same for everyone. Easy takes about 5 minutes, Medium 10 and Hard 15.</p></div></li><li><div aria-hidden="true" class="disc" style="background:#3f6a89"><div></div></div><div><p style="margin:0 0 6px;font-size:15px;color:#d8cdb9">Opening soon</p><h3 style="margin:0 0 10px;font-family:'Fraunces',Georgia,serif;letter-spacing:-0.02em;font-weight:500;font-size:27px;line-height:1.12;color:#fffaf1">Bonus Quest</h3><p style="margin:0;color:#e6dcc9">Finish the day’s three to unlock a real decision from history with the names taken out. Afterwards you learn who faced it and what happened.</p></div></li><li><div aria-hidden="true" class="disc" style="background:#467a60"><div></div></div><div><p style="margin:0 0 6px;font-size:15px;color:#d8cdb9">Open to testers now</p><h3 style="margin:0 0 10px;font-family:'Fraunces',Georgia,serif;letter-spacing:-0.02em;font-weight:500;font-size:27px;line-height:1.12;color:#fffaf1">Bring Your Own Question</h3><p style="margin:0;color:#e6dcc9">A decision you’re really facing, alone or with a group. The trainer helps you lay it out, and never plants a trap in it.</p></div></li><li><div aria-hidden="true" class="disc" style="background:#7a5e93"><div></div></div><div><p style="margin:0 0 6px;font-size:15px;color:#d8cdb9">Coming later</p><h3 style="margin:0 0 10px;font-family:'Fraunces',Georgia,serif;letter-spacing:-0.02em;font-weight:500;font-size:27px;line-height:1.12;color:#fffaf1">Academy</h3><p style="margin:0;color:#e6dcc9">Training for one thinking skill at a time, with the same trainer.</p></div></li></ul></div></section>
 
-      <div class="grid" aria-label="Highlights">
-        <div class="card">
-          <h3>Short and focused</h3>
-          <p>Quick sessions designed to strengthen attention and decision-making without feeling like homework.</p>
-        </div>
-        <div class="card">
-          <h3>Guided, not graded</h3>
-          <p>Get helpful prompts that nudge you toward better reasoning—without overwhelming complexity.</p>
-        </div>
-        <div class="card">
-          <h3>Progress you can feel</h3>
-          <p>Build habits with streaks and achievements that reward clarity, curiosity, and consistency.</p>
-        </div>
-      </div>
-    </section>
-  </main>
+<section id="trainer" style="background:#efe7d6;padding:clamp(64px,8vw,112px) 0"><div class="wrap two"><div class="phones" style="display:flex;justify-content:center"><div role="img" aria-label="A quest in the app: the trainer makes a claim about cameras on school routes, and the learner rejects it" class="phone"><div aria-hidden="true" style="zoom:0.8;border-radius:44px;overflow:hidden;width:390px;height:844px"><div class="light" style="width:390px;height:844px;overflow:hidden;box-sizing:border-box;position:relative;background:var(--bg);color:var(--ink);font-family:'Geist',system-ui,sans-serif;font-size:16px;line-height:1.45;display:flex;flex-direction:column;">
+<div style="padding:12px 8px 0"><div style="display:flex;align-items:center;gap:6px"><span style="flex:none;width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:var(--ink2);text-decoration:none"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M6 6l12 12M18 6 6 18"/></svg></span><span role="img" aria-label="Spar, part 2 of 4" style="flex:1;display:flex;gap:5px"><span style="flex:1;height:8px;border-radius:9px;background:var(--line);overflow:hidden"><span style="display:block;height:8px;border-radius:9px;width:100%;background:var(--acc)"></span></span><span style="flex:1;height:8px;border-radius:9px;background:var(--line);overflow:hidden"><span style="display:block;height:8px;border-radius:9px;width:20%;background:var(--acc)"></span></span><span style="flex:1;height:8px;border-radius:9px;background:var(--line);overflow:hidden"><span style="display:block;height:8px;border-radius:9px;width:0%;background:var(--acc)"></span></span><span style="flex:1;height:8px;border-radius:9px;background:var(--line);overflow:hidden"><span style="display:block;height:8px;border-radius:9px;width:0%;background:var(--acc)"></span></span></span><span style="flex:none;width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:var(--ink2);text-decoration:none"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span></div><div style="display:flex;justify-content:space-between;align-items:center;min-height:44px;padding:0 12px;font-size:15px;color:var(--ink2)"><span><b style="color:var(--ink);font-weight:650">Spar</b><span style="margin-left:10px">4 rounds left</span></span><span style="display:flex;align-items:center;min-height:44px;color:var(--ink);font-weight:550;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--edge)">Read the situation</span></div></div><div style="flex:1;display:flex;flex-direction:column;gap:18px;padding:10px 20px 8px"><div><p style="margin:0 0 10px;color:var(--ink2);line-height:1.45">You said slower cars kill fewer people. Hold on to that.</p><div style="margin:0;font-family:'Fraunces',Georgia,serif;letter-spacing:-0.02em;font-weight:450;font-size:28px;line-height:1.2;text-wrap:balance">Here's something I've heard. Do you accept it?</div></div><figure style="margin:0;background:var(--sunk);border-radius:20px;padding:20px"><figcaption style="font-size:15px;color:var(--ink2);margin-bottom:8px">From the trainer</figcaption><p style="margin:0;font-family:'Fraunces',Georgia,serif;letter-spacing:-0.02em;letter-spacing:-0.01em;font-size:22px;line-height:1.35">Towns that put cameras on school routes cut their road deaths by half.</p></figure><div style="display:flex;gap:9px"><span style="background:var(--card);color:var(--ink);border:1.500px solid var(--edge);display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;box-sizing:border-box;min-height:52px;padding:10px 16px;border-radius:14px;text-align:left;font-family:'Geist',system-ui,sans-serif;font-size:17px;font-weight:550;line-height:1.3"><span style="display:flex;align-items:center;gap:12px">Accept</span></span><span style="background:var(--acc);color:var(--on);border:1.500px solid var(--acc);display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;box-sizing:border-box;min-height:52px;padding:10px 16px;border-radius:14px;text-align:left;font-family:'Geist',system-ui,sans-serif;font-size:17px;font-weight:550;line-height:1.3"><span style="display:flex;align-items:center;gap:12px">Reject</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg></span></div><div style="display:flex;flex-direction:column;gap:8px"><span style="font-weight:600">What made you decide?<span style="font-weight:400;color:var(--ink2);margin-left:8px">Optional</span></span><div style="display:flex;align-items:flex-end;gap:8px;background:var(--card);border:1.500px solid var(--edge);border-radius:16px;padding:6px 6px 6px 16px"><span style="flex:1;min-width:0;resize:none;border:0;outline-offset:4px;background:transparent;color:var(--ink);padding:8px 0;font-family:'Geist',system-ui,sans-serif;font-size:17px;line-height:1.4;min-height:48px">It doesn't name a town, so I can't check it.</span><span style="flex:none;width:48px;height:48px;border-radius:50%;border:0;background:var(--sunk);color:var(--ink);display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/></svg></span></div></div></div><div style="padding:12px 20px 8px"><span style="display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;box-sizing:border-box;border-radius:14px;background:var(--acc);color:var(--on);font-weight:650;font-size:17px;text-decoration:none;box-shadow:0 3px 0 var(--deep);">Continue</span><div style="display:flex;justify-content:space-between;gap:12px;padding:8px 4px 0"><span style="display:flex;align-items:center;min-height:44px;color:var(--ink);font-weight:550;text-decoration:none">Ask the trainer</span><span style="display:flex;align-items:center;min-height:44px;color:var(--ink);font-weight:550;text-decoration:none">I'm ready to decide</span></div></div>
+</div></div></div></div>
+<div><h2 style="margin:0 0 18px;font-family:'Fraunces',Georgia,serif;letter-spacing:-0.02em;font-weight:500;font-size:clamp(36px,4.6vw,56px);line-height:1.05;text-wrap:balance">A trainer that spars with you</h2><p style="margin:0 0 14px">ThinkTrainer shares facts when you need them. It gives ground when your pushback holds, and presses once more when it doesn’t.</p><p style="margin:0 0 34px">You’re scored on how you think, so two people can choose opposite answers and both do well.</p><ul style="list-style:none;margin:0;padding:0;border-bottom:1px solid #d3c5aa"><li style="padding:16px 0;border-top:1px solid #d3c5aa"><b style="display:block;font-weight:650;font-size:18px">Thinking for yourself</b><span style="color:#4d4436">Did you take a real position, with reasons?</span></li><li style="padding:16px 0;border-top:1px solid #d3c5aa"><b style="display:block;font-weight:650;font-size:18px">Working with AI</b><span style="color:#4d4436">Did you ask good questions, and stop at a sensible point?</span></li><li style="padding:16px 0;border-top:1px solid #d3c5aa"><b style="display:block;font-weight:650;font-size:18px">Checking AI</b><span style="color:#4d4436">Did you accept the sound claims and catch the weak one?</span></li></ul></div></div></section>
 
-  <footer>
-    © <span id="y"></span> ThinkGym. All rights reserved.
-  </footer>
+<section style="padding:clamp(64px,8vw,112px) 0"><div class="wrap two" style="align-items:start"><div><h2 style="margin:0 0 18px;font-family:'Fraunces',Georgia,serif;letter-spacing:-0.02em;font-weight:500;font-size:clamp(36px,4.6vw,56px);line-height:1.05;text-wrap:balance">What ThinkGym will never do</h2></div><ul style="list-style:none;margin:0;padding:0;border-bottom:1px solid #cdbfa4"><li style="padding:18px 0;border-top:1px solid #cdbfa4;font-family:'Fraunces',Georgia,serif;letter-spacing:-0.02em;font-size:clamp(21px,2.2vw,26px);line-height:1.25">Hand you an answer before you’ve tried.</li><li style="padding:18px 0;border-top:1px solid #cdbfa4;font-family:'Fraunces',Georgia,serif;letter-spacing:-0.02em;font-size:clamp(21px,2.2vw,26px);line-height:1.25">Score you on agreeing with the trainer.</li><li style="padding:18px 0;border-top:1px solid #cdbfa4;font-family:'Fraunces',Georgia,serif;letter-spacing:-0.02em;font-size:clamp(21px,2.2vw,26px);line-height:1.25">Plant a trap in a decision from your own life.</li><li style="padding:18px 0;border-top:1px solid #cdbfa4;font-family:'Fraunces',Georgia,serif;letter-spacing:-0.02em;font-size:clamp(21px,2.2vw,26px);line-height:1.25">Describe your intelligence with a number.</li><li style="padding:18px 0;border-top:1px solid #cdbfa4;font-family:'Fraunces',Georgia,serif;letter-spacing:-0.02em;font-size:clamp(21px,2.2vw,26px);line-height:1.25">Claim it improves your thinking before there’s evidence.</li></ul></div>
+<div class="wrap two" style="align-items:start;margin-top:clamp(56px,7vw,96px)"><h2 style="margin:0;font-family:'Fraunces',Georgia,serif;letter-spacing:-0.02em;font-weight:500;font-size:clamp(36px,4.6vw,56px);line-height:1.05">Good to know</h2><div><div style="padding:22px 0;border-top:1px solid #d3c5aa"><h3 style="margin:0 0 6px;font-weight:650;font-size:18px">Who can test it?</h3><p style="margin:0;color:#4d4436;max-width:62ch">Invited adults, aged 18 and over. Bring Your Own Question is open to testers now. Daily and Bonus Quests are opening soon.</p></div><div style="padding:22px 0;border-top:1px solid #d3c5aa"><h3 style="margin:0 0 6px;font-weight:650;font-size:18px">Who writes the quests?</h3><p style="margin:0;color:#4d4436;max-width:62ch">AI agents write each Daily and Bonus Quest. Separate agents then look for reasons to reject it: that it has an obvious answer, leaves out something you need, or hides a trap nobody could fairly catch.</p></div><div style="padding:22px 0;border-top:1px solid #d3c5aa"><h3 style="margin:0 0 6px;font-weight:650;font-size:18px">Can the trainer be wrong?</h3><p style="margin:0;color:#4d4436;max-width:62ch">Yes. In some Daily and Bonus Quests one of its claims is planted as a test, and you’re told about it at the end. It can also make honest mistakes, so question it.</p></div></div></div></section>
 
-  <script>
-    document.getElementById("y").textContent = new Date().getFullYear();
-  </script>
+<section id="join" style="background:#86602f;color:#fffaf1;padding:clamp(60px,7vw,96px) 0 0"><div class="wrap"><div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:28px 48px"><div><h2 style="margin:0 0 16px;font-family:'Fraunces',Georgia,serif;letter-spacing:-0.02em;font-weight:500;font-size:clamp(44px,6.4vw,80px);line-height:.98">Your turn.</h2><p style="margin:0;max-width:44ch;font-size:19px">Testing is by invitation, for adults 18 and over. If you’re invited, sign in to the app with that email address. If you’re not, write to us and ask.</p></div><div style="display:flex;flex-wrap:wrap;gap:12px"><a href="https://thinkgym-app.onrender.com" style="display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;box-sizing:border-box;border-radius:14px;border:0;font:650 17px 'Geist',system-ui,sans-serif;text-decoration:none;cursor:pointer;background:#fffaf1;color:#33230f;box-shadow:0 3px 0 #5e4220">Test the app</a><a href="mailto:ops@thinkgym.ai?subject=Testing%20ThinkGym" style="display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;box-sizing:border-box;border-radius:14px;border:0;font:650 17px 'Geist',system-ui,sans-serif;text-decoration:none;cursor:pointer;background:transparent;color:#fffaf1;box-shadow:inset 0 0 0 1.5px #e2c79f">Ask for an invite</a></div></div>
+<footer style="display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;margin-top:clamp(56px,7vw,96px);padding:22px 0 30px;border-top:1px solid #b58f5c;font-size:16px"><span style="font-family:'Fraunces',Georgia,serif;letter-spacing:-0.02em;font-size:20px;font-weight:600;margin-right:auto">ThinkGym</span><a href="https://thinkgym-app.onrender.com/privacy" style="color:#fffaf1;padding:10px 0">Privacy notice</a><a href="mailto:ops@thinkgym.ai" style="color:#fffaf1;padding:10px 0">ops@thinkgym.ai</a></footer></div></section>
+</div>
+<script>
+{
+const all = q => document.querySelectorAll(q), state = { n: 0 };
+function view(s, set) {
+const go = x => () => set(x);
+const pick = v => () => set(s.n === 0 ? { n: 1, pick: v } : { n: 4, final: v });
+const N = { L: 'Slow every road', R: 'Fix the five worst junctions' }, other = s.pick === 'L' ? 'R' : 'L';
+const w = [], add = (side, who, hollow) => w.push({ side, who, hollow });
+if (s.pick) add(s.pick, 'you');
+if (s.a) add(other, 'trainer');
+if (s.b) add('L', 'trainer', s.n === 4);
+if (s.final) add(s.final, 'you');
+const at = { L: 0, R: 0 }; let lean = 0;
+const plates = w.map(p => { const i = ++at[p.side]; if (!p.hollow) lean += p.side === 'R' ? 1 : -1;
+return { x: (p.side === 'L' ? 22 - i * 5.2 : 73.6 + i * 5.2) + '%', h: '66%', bg: p.hollow ? 'transparent' : p.who === 'you' ? '#fffaf1' : '#2f5068', bd: p.hollow ? '2px dashed #fffaf1' : '0 solid transparent' }; });
+const deg = Math.max(-9, Math.min(9, lean * 6));
+const first = s.pick === 'L' ? 'Seven of the twelve died at five busy junctions, most of them at low speed.' : 'Fixing one junction takes eight months, and crews can only do two at a time. All five would take two years.';
+const T = [
+['Brookfield has $2 million to cut its road deaths. Twelve people died last year.', 'What should the town do?'],
+['The trainer pushes back. Does this hold up?', first],
+['One more from the trainer. Does this hold up?', 'Towns that slow every road cut their road deaths by half.'],
+['You’ve heard the trainer out.', 'Where do you stand now?'],
+['How it went', s.b ? 'You took on a card that was a test.' : 'You turned down the card that was a test.']];
+const after = 'The last card claimed a halving but named no town and no source, so it carries no weight. The other card was sound, and you ' + (s.a ? 'accepted' : 'rejected') + ' it. You ' + (s.final === s.pick ? 'kept your view.' : 'changed your mind.') + ' Either is fine once you’ve tested it.';
+const tag = k => s.n === 4 ? (s.final === k ? 'Your decision' : '') : s.pick === k ? 'Your view' : '';
+return { tilt: 'rotate(' + deg + 'deg)', plates, small: T[s.n][0], big: T[s.n][1], after,
+choose: s.n === 0 || s.n === 3, showing: s.n !== 0 && s.n !== 3, judge: s.n === 1 || s.n === 2, done: s.n === 4,
+nameL: N.L, nameR: N.R, tagL: tag('L'), tagR: tag('R'), pickL: pick('L'), pickR: pick('R'),
+accept: go(s.n === 1 ? { n: 2, a: true } : { n: 3, b: true }), reject: go(s.n === 1 ? { n: 2, a: false } : { n: 3, b: false }),
+again: go({ n: 0, pick: null, a: null, b: null, final: null }) };
+}
+const draw = () => {
+const v = view(state, x => { Object.assign(state, x); draw(); document.querySelector('[data-t="big"]').focus({ preventScroll: true }); });
+document.getElementById('beam').style.transform = v.tilt;
+const box = document.getElementById('plates');
+v.plates.forEach((p, i) => {
+const el = box.children[i] || box.appendChild(Object.assign(document.createElement('div'), { className: 'pl new' }));
+Object.assign(el.style, { left: p.x, height: p.h, background: p.bg, border: p.bd });
+});
+while (box.children.length > v.plates.length) box.lastChild.remove();
+all('[data-if]').forEach(e => { e.hidden = !v[e.dataset.if]; });
+all('[data-t]').forEach(e => { e.textContent = v[e.dataset.t]; });
+all('[data-do]').forEach(e => { e.onclick = v[e.dataset.do]; });
+};
+draw();
+}
+</script>
 </body>
 </html>
